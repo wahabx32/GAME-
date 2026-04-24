@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stone Paper Scissors — Arena</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Congratulations Overlay -->
+  <div class="congrats-overlay" id="congratsOverlay">
+    <div class="congrats-box">
+      <div class="confetti-container" id="confettiContainer"></div>
+      <div class="trophy">🏆</div>
+      <h1 class="congrats-title" id="congratsTitle">Congratulations!</h1>
+      <p class="congrats-sub" id="congratsSub">Player 1 Wins the Match!</p>
+      <div class="congrats-score" id="congratsScore"></div>
+      <button class="btn btn-new" onclick="newGame()">🎮 Play Again</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">✊ ARENA</div>
+      <div class="subtitle">Stone · Paper · Scissors</div>
+    </div>
+  </header>
+
+  <!-- Scoreboard -->
+  <section class="scoreboard">
+    <div class="score-card" id="scoreCard1">
+      <div class="player-label">PLAYER 1</div>
+      <div class="score-value" id="score1">0</div>
+      <div class="score-badge" id="badge1"></div>
+    </div>
+    <div class="vs-divider">
+      <div class="round-info">Round <span id="roundNum">1</span></div>
+      <div class="vs-text">VS</div>
+      <div class="best-of">Best of <span id="bestOf">5</span></div>
+    </div>
+    <div class="score-card" id="scoreCard2">
+      <div class="player-label">PLAYER 2</div>
+      <div class="score-value" id="score2">0</div>
+      <div class="score-badge" id="badge2"></div>
+    </div>
+  </section>
+
+  <!-- Settings Bar -->
+  <div class="settings-bar">
+    <label class="setting-label">Best of:</label>
+    <div class="round-selector">
+      <button class="round-btn active" data-rounds="3" onclick="selectRounds(3, this)">3</button>
+      <button class="round-btn" data-rounds="5" onclick="selectRounds(5, this)">5</button>
+      <button class="round-btn" data-rounds="7" onclick="selectRounds(7, this)">7</button>
+    </div>
+
+    <!-- Difficulty Slider -->
+    <div class="difficulty-wrap">
+      <div class="diff-header">
+        <span class="setting-label">Difficulty</span>
+        <span class="diff-label" id="diffLabel">🟢 Easy</span>
+      </div>
+      <div class="slider-track-wrap">
+        <span class="diff-tick">Easy</span>
+        <div class="slider-track">
+          <div class="slider-fill" id="sliderFill"></div>
+          <input type="range" min="0" max="2" step="1" value="0"
+                 class="diff-slider" id="diffSlider"
+                 oninput="setDifficulty(this.value)" />
+          <div class="slider-notches">
+            <span class="notch"></span>
+            <span class="notch"></span>
+            <span class="notch"></span>
+          </div>
+        </div>
+        <span class="diff-tick">Hard</span>
+      </div>
+    </div>
+
+    <button class="btn btn-reset" onclick="resetGame()">↺ Reset</button>
+    <button class="btn btn-new" onclick="newGame()">＋ New Game</button>
+  </div>
+
+  <!-- Arena -->
+  <main class="arena">
+
+    <!-- Player 1 -->
+    <div class="player-zone" id="zone1">
+      <div class="zone-label">Your Choice</div>
+      <div class="choices">
+        <button class="choice-btn" data-choice="stone" onclick="play('stone')" title="Stone">
+          <span class="choice-emoji">✊</span>
+          <span class="choice-name">Stone</span>
+        </button>
+        <button class="choice-btn" data-choice="paper" onclick="play('paper')" title="Paper">
+          <span class="choice-emoji">🖐️</span>
+          <span class="choice-name">Paper</span>
+        </button>
+        <button class="choice-btn" data-choice="scissors" onclick="play('scissors')" title="Scissors">
+          <span class="choice-emoji">✌️</span>
+          <span class="choice-name">Scissors</span>
+        </button>
+      </div>
+      <div class="player-display" id="display1">
+        <span class="display-emoji" id="emoji1">❓</span>
+      </div>
+    </div>
+
+    <!-- Result Center -->
+    <div class="result-center" id="resultCenter">
+      <div class="result-ring" id="resultRing">
+        <div class="result-text" id="resultText">Choose!</div>
+      </div>
+      <div class="result-detail" id="resultDetail"></div>
+    </div>
+
+    <!-- Player 2 (CPU) -->
+    <div class="player-zone" id="zone2">
+      <div class="zone-label">CPU Choice</div>
+      <div class="cpu-display">
+        <div class="cpu-icon">😴</div>
+        <div class="cpu-label">CPU</div>
+      </div>
+      <div class="diff-badge easy" id="cpuDiffBadge">🟢 Easy</div>
+      <div class="player-display" id="display2">
+        <span class="display-emoji" id="emoji2">❓</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Round History -->
+  <section class="history-section">
+    <div class="history-title">Round History</div>
+    <div class="history-log" id="historyLog">
+      <div class="history-empty">No rounds played yet. Make your first move!</div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
